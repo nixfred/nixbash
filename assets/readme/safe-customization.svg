@@ -1,1 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="t d"><title id="t">Safe NixBash customization model</title><desc id="d">The managed configuration loads the local override file last.</desc><rect width="1200" height="350" rx="28" fill="#07121a"/><text x="55" y="62" fill="#eef7f8" font-family="system-ui,sans-serif" font-size="31" font-weight="750">Managed defaults. Untouched local choices.</text><g font-family="system-ui,sans-serif"><rect x="55" y="115" width="390" height="160" rx="22" fill="#0b2526" stroke="#4ee0ba" stroke-width="2"/><rect x="755" y="115" width="390" height="160" rx="22" fill="#17172a" stroke="#9b86f2" stroke-width="2"/><text x="88" y="160" fill="#4ee0ba" font-family="ui-monospace,monospace" font-size="18" font-weight="700">~/.config/nixbash/bashrc</text><text x="788" y="160" fill="#9b86f2" font-family="ui-monospace,monospace" font-size="18" font-weight="700">~/.bashrc_local</text><text x="88" y="205" fill="#eef7f8" font-size="22" font-weight="700">NixBash managed</text><text x="788" y="205" fill="#eef7f8" font-size="22" font-weight="700">Local overrides</text><text x="88" y="238" fill="#92a8ad" font-size="17">safe to refresh</text><text x="788" y="238" fill="#92a8ad" font-size="17">aliases · paths · preferences</text><path d="M470 195h250" stroke="#9b86f2" stroke-width="4"/><path d="m705 181 15 14-15 14" fill="none" stroke="#9b86f2" stroke-width="4"/><text x="595" y="176" text-anchor="middle" fill="#92a8ad" font-size="16">sources</text></g><text x="600" y="320" text-anchor="middle" fill="#7e939a" font-family="ui-monospace,monospace" font-size="17">Updates do not overwrite your local override file.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 550" width="1200" height="550" role="img" aria-labelledby="title desc">
+  <title id="title">Interactive Bash startup order</title>
+  <desc id="desc">Your usual Bash startup file calls the managed configuration. NixBash reads your local settings last, before displaying login status.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2=".35">
+      <stop stop-color="#08121e"/><stop offset="1" stop-color="#0e2030"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#799fb2" opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="550" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="550" rx="20" fill="url(#dots)"/>
+  <g font-family="system-ui,DejaVu Sans,sans-serif" fill="#eff7ff">
+    <g transform="translate(0 22)">
+    <path d="M62 100v310m302 -310v310M213 30v320" stroke="#64889d" stroke-dasharray="5,7" stroke-width="2" opacity=".6"/>
+    <g stroke-width="3" fill="none" stroke="#7197b2">
+      <path d="M518 125V211m-9 -11 9 11 9 -11 M518 289v86m-9 -11 9 11 9 -11"/>
+    </g>
+    <g transform="translate(213 82)" color="#95d7ff">
+      <path d="M151 0H264" stroke="currentColor" stroke-width="2"/>
+      <circle cx="187" r="5" fill="currentColor"/>
+      <path d="M-151 0V15L-10 81Q0 86 10 81L151 15V0Z" fill="#122d42" stroke="currentColor" stroke-width="2"/>
+      <path d="M-151 0V15L-10 81Q0 86 10 81L151 15V0Z" fill="currentColor" opacity=".22"/>
+      <path d="M-141 -8 -12 -68Q0 -74 12 -68L141 -8Q161 0 141 8L12 68Q0 74 -12 68L-141 8Q-161 0 -141 -8Z" fill="#0a1a2b" stroke="currentColor" stroke-width="3"/>
+      <path d="M-131 0 0 -61 131 0 0 61Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-opacity=".5"/>
+      <g fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"><path d="M-36 -20 -13 0 -36 20 M-3 20H33"/></g>
+      <circle cx="305" r="32" fill="#08121e" stroke="currentColor" stroke-width="2"/>
+      <text x="305" y="10" fill="currentColor" text-anchor="middle" font-family="ui-monospace,monospace" font-size="28">01</text>
+      <text x="374" y="-7" font-size="39" font-weight="bold">Bash startup</text>
+      <text x="374" y="44" fill="currentColor" font-family="ui-monospace,monospace" font-size="35">~/.bashrc</text>
+    </g>
+    <g transform="translate(213 246)" color="#6df6ce">
+      <path d="M151 0H264" stroke="currentColor" stroke-width="2"/>
+      <circle cx="187" r="5" fill="currentColor"/>
+      <path d="M-151 0V15L-10 81Q0 86 10 81L151 15V0Z" fill="#122d42" stroke="currentColor" stroke-width="2"/>
+      <path d="M-151 0V15L-10 81Q0 86 10 81L151 15V0Z" fill="currentColor" opacity=".22"/>
+      <path d="M-141 -8 -12 -68Q0 -74 12 -68L141 -8Q161 0 141 8L12 68Q0 74 -12 68L-141 8Q-161 0 -141 -8Z" fill="#0a1a2b" stroke="currentColor" stroke-width="3"/>
+      <path d="M-131 0 0 -61 131 0 0 61Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-opacity=".5"/>
+      <g fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"><path d="M-24 -21 -49 0 -24 21 M24 -21 49 0 24 21 M8 -28 -8 28"/></g>
+      <circle cx="305" r="32" fill="#08121e" stroke="currentColor" stroke-width="2"/>
+      <text x="305" y="10" fill="currentColor" text-anchor="middle" font-family="ui-monospace,monospace" font-size="28">02</text>
+      <text x="374" y="-7" font-size="39" font-weight="bold">NixBash defaults</text>
+      <text x="374" y="44" fill="currentColor" font-family="ui-monospace,monospace" font-size="35">~/.config/nixbash/bashrc</text>
+    </g>
+    <g transform="translate(213 410)" color="#c7acff">
+      <path d="M151 0H264" stroke="currentColor" stroke-width="2"/>
+      <circle cx="187" r="5" fill="currentColor"/>
+      <path d="M-151 0V15L-10 81Q0 86 10 81L151 15V0Z" fill="#122d42" stroke="currentColor" stroke-width="2"/>
+      <path d="M-151 0V15L-10 81Q0 86 10 81L151 15V0Z" fill="currentColor" opacity=".22"/>
+      <path d="M-141 -8 -12 -68Q0 -74 12 -68L141 -8Q161 0 141 8L12 68Q0 74 -12 68L-141 8Q-161 0 -141 -8Z" fill="#0a1a2b" stroke="currentColor" stroke-width="3"/>
+      <path d="M-131 0 0 -61 131 0 0 61Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-opacity=".5"/>
+      <g fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"><path d="M-37 -14H-18M0 -14H37M-37 14H0M18 14H37"/><circle cx="-9" cy="-14" r="9"/><circle cx="9" cy="14" r="9"/></g>
+      <circle cx="305" r="32" fill="#08121e" stroke="currentColor" stroke-width="2"/>
+      <text x="305" y="10" fill="currentColor" text-anchor="middle" font-family="ui-monospace,monospace" font-size="28">03</text>
+      <text x="374" y="-7" font-size="39" font-weight="bold">Your overrides</text>
+      <text x="374" y="44" fill="currentColor" font-family="ui-monospace,monospace" font-size="35">~/.bashrc_local</text>
+    </g>
+    </g>
+  </g>
+</svg>

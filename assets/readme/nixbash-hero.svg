@@ -1,1 +1,124 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="660" viewBox="0 0 1600 660" role="img" aria-labelledby="t d"><title id="t">NixBash terminal environment</title><desc id="d">NixBash displays the platform, local system information and shell tools.</desc><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#06121b"/><stop offset="1" stop-color="#111529"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="1600" height="660" rx="34" fill="url(#bg)"/><rect x="95" y="72" width="1410" height="515" rx="28" fill="#091018" stroke="#274150" stroke-width="3"/><circle cx="135" cy="112" r="10" fill="#f06a6a"/><circle cx="170" cy="112" r="10" fill="#e7b84b"/><circle cx="205" cy="112" r="10" fill="#52d58b"/><g font-family="ui-monospace,monospace"><text x="150" y="200" fill="#58e0bd" font-size="42" font-weight="700">NIXBASH  3.0.0</text><g fill="#8fa7b6" font-size="25"><text x="150" y="255">macOS  /  Ubuntu  /  Omarchy</text><text x="150" y="296">uptime  14d 07h</text><text x="150" y="337">load  0.18  ·  memory  31%  ·  disk  42%</text><text x="150" y="378">local startup  ·  optional tools</text></g><text x="150" y="458" fill="#62dc91" font-size="30">dev</text><text x="205" y="458" fill="#f0c45b" font-size="30">@atlas-01</text><text x="420" y="458" fill="#62bff0" font-size="30">~/Projects</text><text x="610" y="458" fill="#55e2c0" font-size="30">›</text><rect x="648" y="434" width="18" height="31" fill="#55e2c0" filter="url(#g)"/><g fill="#9b86f2" font-size="23"><text x="1020" y="238">eza  ·  bat  ·  fzf</text><text x="1020" y="282">zoxide  ·  rg  ·  btop</text><text x="1020" y="326">fastfetch  ·  ncdu</text></g></g><text x="800" y="628" text-anchor="middle" fill="#758d9b" font-family="system-ui,sans-serif" font-size="22">ONE BASH SETUP FOR NEW MACHINES</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1600 510" width="1600" height="510" role="img" aria-labelledby="title desc">
+  <title id="title">NixBash</title>
+  <desc id="desc">A terminal prompt on three illuminated layers. A portable Bash environment for macOS, Ubuntu and Omarchy.</desc>
+  <defs>
+    <radialGradient id="field" cx="76%" cy="52%" r="58%">
+      <stop stop-color="#103a4e"/><stop offset=".57" stop-color="#081927"/><stop offset="1" stop-color="#060d16"/>
+    </radialGradient>
+    <linearGradient id="fade">
+      <stop offset=".33" stop-color="#060d16"/><stop offset=".61" stop-color="#060d16" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".24" y1="0" x2=".78" y2="1">
+      <stop stop-color="#275660"/><stop offset=".25" stop-color="#153b48"/><stop offset=".66" stop-color="#09212f"/><stop offset="1" stop-color="#194f58"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#60ffdc"/><stop offset=".35" stop-color="#157673"/><stop offset=".56" stop-color="#bcfff9"/><stop offset=".96" stop-color="#4ce4df"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#2d6879"/><stop offset=".07" stop-color="#122f42"/><stop offset=".47" stop-color="#1d515f"/>
+      <stop offset=".5" stop-color="#398797"/><stop offset=".54" stop-color="#092b39"/><stop offset=".98" stop-color="#081a2a"/><stop offset="1" stop-color="#236677"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#6df8cb" stop-opacity=".05"/><stop offset=".48" stop-color="#60f9dd" stop-opacity=".9"/><stop offset="1" stop-color="#73cfff" stop-opacity=".05"/>
+    </linearGradient>
+    <pattern id="lattice" width="112" height="56" patternUnits="userSpaceOnUse">
+      <path d="M0 0 112 56 M0 56 112 0" fill="none" stroke="#71bfd4" stroke-opacity=".105"/>
+      <circle cx="56" cy="28" r="1.8" fill="#84dbef" opacity=".33"/>
+    </pattern>
+    <pattern id="matrix" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="1.4" fill="#a3fff0" opacity=".3"/>
+    </pattern>
+    <filter id="bloom" x="-55%" y="-100%" width="210%" height="300%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+    <filter id="light" x="-40%" y="-60%" width="180%" height="220%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <clipPath id="frame"><rect width="1600" height="510" rx="24"/></clipPath>
+    <path id="tile" d="M-230 -10 -22 -114 Q0 -125 22 -114 L230 -10 Q250 0 230 10 L22 114 Q0 125 -22 114 L-230 10 Q-250 0 -230 -10Z"/>
+    <path id="wall" d="M-240 0V23 Q-240 28 -230 33 L-22 137 Q0 148 22 137 L230 33 Q240 28 240 23 V0Z"/>
+    <g id="vents" stroke-width="4" stroke-linecap="round" stroke="currentColor">
+      <path d="M0 0v8 m11 -2.5v8 m11 -2.5v8 m11 -2.5v8 m11 -2.5v8 m11 -2.5v8 m11 -2.5v8"/>
+    </g>
+    <g id="level">
+      <use xlink:href="#tile" y="32" fill="currentColor" filter="url(#bloom)" opacity=".55"/>
+      <use xlink:href="#tile" y="24" fill="#010d1a" stroke="currentColor" stroke-width="3"/>
+      <use xlink:href="#wall" fill="url(#edge)"/>
+      <use xlink:href="#tile" y="17" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/>
+      <use xlink:href="#vents" x="-197" y="31"/>
+      <use xlink:href="#vents" transform="scale(-1 1) translate(-126 67)" opacity=".7"/>
+      <use xlink:href="#tile" fill="#0a1b2b" stroke="currentColor" stroke-width="3"/>
+      <use xlink:href="#tile" transform="scale(.933)" fill="none" stroke="currentColor" stroke-width="8" filter="url(#light)"/>
+      <use xlink:href="#tile" transform="scale(.93)" fill="#0a2337" stroke="currentColor" stroke-width="3"/>
+      <use xlink:href="#tile" transform="scale(.845)" fill="currentColor" opacity=".3"/>
+    </g>
+    <g id="traces" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M105 110 260 187h90l173 86 M130 99 276 172h90l178 89 M155 88 292 157h90l137 68"/>
+      <path d="M187 72 324 140h71l149 74 M206 55 287 96h72l86 43 M220 40 287 73h81l89 45"/>
+      <path d="M243 12 301 41h73l102 51 M111 105 250 175 M65 127 260 225h45l158 79 M27 141 231 243"/>
+      <path d="M106 110 260 187h90l185 92 M220 40 287 73h81" stroke-width="4" opacity=".65"/>
+      <g fill="#0a1f2b" stroke-width="3">
+        <circle cx="395" cy="140" r="5"/><circle cx="305" cy="225" r="5"/>
+        <circle cx="287" cy="73" r="5"/><circle cx="350" cy="187" r="5"/>
+      </g>
+    </g>
+    <g id="spark">
+      <circle r="15" fill="currentColor" filter="url(#light)" opacity=".45"/>
+      <circle r="5" fill="#b1fff3"/><path d="M-35 0H35" stroke="url(#beam)" stroke-width="2"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1600" height="510" fill="url(#field)"/>
+    <rect width="1600" height="510" fill="url(#lattice)"/>
+    <g transform="translate(1190 264)">
+      <use xlink:href="#traces" color="#278cb2"/>
+      <use xlink:href="#traces" transform="scale(-1 1)" color="#477eaf"/>
+      <use xlink:href="#traces" transform="scale(1 -1)" color="#299b9f"/>
+      <use xlink:href="#traces" transform="scale(-1)" color="#299b9f"/>
+      <g color="#4effdd">
+        <use xlink:href="#spark" x="287" y="-73"/>
+        <use xlink:href="#spark" x="-350" y="-187"/>
+        <use xlink:href="#spark" x="-278" y="-117"/>
+        <use xlink:href="#spark" x="305" y="225"/>
+      </g>
+      <g color="#43a9ff">
+        <use xlink:href="#spark" x="-305" y="225"/>
+        <use xlink:href="#spark" x="350" y="187"/>
+        <use xlink:href="#spark" x="-287" y="73"/>
+      </g>
+      <use xlink:href="#level" y="64" color="#448fff"/>
+      <use xlink:href="#level" y="-8" color="#3bdcff"/>
+      <g transform="translate(0 -82)">
+        <use xlink:href="#tile" y="36" fill="#32fcd7" opacity=".64" filter="url(#bloom)"/>
+        <use xlink:href="#tile" y="25" fill="#0d353f" stroke="#49dfc5" stroke-width="4"/>
+        <use xlink:href="#wall" fill="url(#edge)"/>
+        <use xlink:href="#vents" x="-197" y="31" color="#76ffe9"/>
+        <use xlink:href="#vents" transform="scale(-1 1) translate(-125 66)" color="#65c5c6"/>
+        <use xlink:href="#tile" fill="url(#face)" stroke="url(#rim)" stroke-width="4"/>
+        <use xlink:href="#tile" transform="scale(.94)" fill="url(#matrix)" stroke="#7bf5df" stroke-width="1" opacity=".54"/>
+        <use xlink:href="#tile" transform="scale(.76)" fill="#061928" stroke="#80fff9" stroke-opacity=".32" stroke-width="2"/>
+        <path d="M-203 -16 -49 -93 M60 -88 214 -11 M-213 11 -116 60 M95 72 214 12" stroke="#acffeb" stroke-width="3"/>
+        <g transform="matrix(1 .09 -.12 .87 0 -4)">
+          <path d="M-90 -47 -29 0 -90 47 M-12 47h96" fill="none" stroke="#38ecc6" stroke-width="23" filter="url(#bloom)"/>
+          <path d="M-90 -41 -29 6 -90 53 M-12 53h96" fill="none" stroke="#10766d" stroke-width="21"/>
+          <path d="M-90 -47 -29 0 -90 47" fill="none" stroke="#effffd" stroke-width="21"/>
+          <path d="M-12 47h96" stroke="#62ffcd" stroke-width="21"/>
+        </g>
+        <use xlink:href="#spark" x="0" y="120" color="#5affda"/>
+        <use xlink:href="#spark" x="-170" y="-40" color="#5affda"/>
+      </g>
+    </g>
+    <rect width="1600" height="510" fill="url(#fade)"/>
+    <g transform="translate(90 110)">
+      <g fill="#6df6ce">
+        <path d="M0 18 15 -12H25L10 18ZM20 18 35 -12H45L30 18ZM40 18 55 -12H65L50 18Z"/>
+        <text x="94" y="12" font-family="JetBrains Mono,monospace" font-size="25" font-weight="bold" letter-spacing="3.2">PORTABLE BASH ENVIRONMENT</text>
+      </g>
+      <text x="-13" y="177" font-family="DejaVu Sans,sans-serif" font-size="155" letter-spacing="-10" font-weight="bold" fill="#f2fafc">Nix<tspan fill="#6df6ce">Bash</tspan></text>
+      <g font-family="DejaVu Sans,sans-serif" font-size="40" fill="#d5e7f2">
+        <text y="271" xml:space="preserve">macOS<tspan fill="#448589">  /  </tspan>Ubuntu<tspan fill="#448589">  /  </tspan>Omarchy</text>
+      </g>
+    </g>
+  </g>
+</svg>

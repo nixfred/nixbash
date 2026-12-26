@@ -1,1 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="t d"><title id="t">Two NixBash installation paths</title><desc id="d">Shell setup on all platforms. Optional Ubuntu and Debian server provisioning.</desc><rect width="1200" height="350" rx="28" fill="#07121a"/><text x="55" y="62" fill="#eef7f8" font-family="system-ui,sans-serif" font-size="31" font-weight="750">Choose an installation.</text><g font-family="system-ui,sans-serif"><rect x="55" y="108" width="520" height="190" rx="22" fill="#0b2526" stroke="#4ee0ba" stroke-width="2"/><rect x="625" y="108" width="520" height="190" rx="22" fill="#15172a" stroke="#9b86f2" stroke-width="2"/><g font-family="ui-monospace,monospace" font-size="17" font-weight="700"><text x="86" y="149" fill="#4ee0ba">AUTOMATIC</text><text x="656" y="149" fill="#9b86f2">INTERACTIVE</text></g><g fill="#eef7f8" font-size="25" font-weight="700"><text x="86" y="193">Shell environment</text><text x="656" y="193">Ubuntu / Debian server</text></g><g fill="#99acad" font-size="18"><text x="86" y="230">no prompts · no root required</text><text x="656" y="230">guided · administrative access</text><text x="86" y="261">macOS, Ubuntu, Omarchy</text><text x="656" y="261">users, SSH, Docker, hardening</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 385" width="1200" height="385" role="img" aria-labelledby="title desc">
+  <title id="title">Package manager selection</title>
+  <desc id="desc">NixBash checks the operating system and available commands. macOS can use Homebrew, Ubuntu uses apt-get and Omarchy uses pacman.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2=".35">
+      <stop stop-color="#08121e"/><stop offset="1" stop-color="#0e2030"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#799fb2" opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="385" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="385" rx="20" fill="url(#dots)"/>
+  <g font-family="system-ui,DejaVu Sans,sans-serif" fill="#eff7ff">
+    <g fill="none" stroke-width="3">
+      <path d="M600 53V80M200 111V94Q200 80 214 80H986Q1000 80 1000 94V111M600 80V111" stroke="#4a8f9e"/>
+      <circle cx="600" cy="80" r="6" fill="#6df6ce"/>
+      <path d="M192 103l8 8 8 -8 M592 103l8 8 8 -8 M992 103l8 8 8 -8" stroke="#6df6ce"/>
+    </g>
+    <text x="600" y="46" font-family="ui-monospace,monospace" font-weight="bold" font-size="28" fill="#6df6ce" text-anchor="middle">OS DETECTION</text>
+    <g stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(200 183)" stroke="#95d7ff">
+        <rect x="-69" y="-53" width="138" height="88" rx="8" fill="#122c42"/>
+        <rect x="-60" y="-44" width="120" height="69" rx="3" stroke="none" fill="#061420"/>
+        <path d="M-87 35H87Q84 46 74 46H-74Q-84 46 -87 35" fill="#437397"/>
+        <path d="M-18 38H18" stroke="#081f33"/>
+        <path d="M-24 -24 -8 -9 -24 6M1 6H22" stroke-width="7" fill="none"/>
+      </g>
+      <g transform="translate(600 181)" stroke="#ffab76" fill="#3b2827">
+        <rect x="-68" y="-51" width="136" height="43" rx="7"/>
+        <rect x="-68" y="4" width="136" height="43" rx="7"/>
+        <path d="M-50 -30h21m-21 55h21"/>
+        <path d="M24 -30h1m20 0h1M24 25h1m20 0h1" stroke-width="9"/>
+      </g>
+      <g transform="translate(1000 181)" stroke="#6df6ce" fill="#0d3539">
+        <rect x="-76" y="-51" width="152" height="81" rx="7"/>
+        <path d="M-14 31l-4 15h36l-4 -15 M-34 47h68"/>
+        <path d="M-63 -38h45v54h-45z M-6 -38h69v22h-69z M-6 -5h69v21h-69z" stroke-width="3" fill="#1b605f"/>
+      </g>
+    </g>
+    <g text-anchor="middle" font-weight="bold" font-size="42">
+      <text x="200" y="291">macOS</text>
+      <text x="600" y="291">Ubuntu</text>
+      <text x="1000" y="291">Omarchy</text>
+    </g>
+    <g text-anchor="middle" font-family="ui-monospace,monospace" font-size="35">
+      <text x="200" y="342" fill="#95d7ff">brew</text>
+      <text x="600" y="342" fill="#ffab76">apt-get</text>
+      <text x="1000" y="342" fill="#6df6ce">pacman</text>
+    </g>
+  </g>
+</svg>
