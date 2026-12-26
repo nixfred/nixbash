@@ -1,0 +1,5 @@
+# Keep local settings and macOS metadata out of the public repository.
+.bashrc_local
+*.pre-nixbash.*
+.DS_Store
+._*

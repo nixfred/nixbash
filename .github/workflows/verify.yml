@@ -1,0 +1,115 @@
+name: Verify Bash
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  startup:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Parse and lint
+        run: |
+          for file in .bashrc install.sh setup.sh; do /bin/bash -n "$file"; done
+          if [[ $RUNNER_OS == Linux ]]; then shellcheck .bashrc install.sh setup.sh; fi
+      - name: New home, existing profile and repeat install
+        shell: /bin/bash --noprofile --norc -eo pipefail {0}
+        run: |
+          export HOME="$(mktemp -d "$RUNNER_TEMP/empty home.XXXXXXXX")"
+          export TERM=xterm-256color
+          /bin/bash install.sh --dry-run --packages-only | grep -F "Dry run."
+          /bin/bash install.sh --packages-only --dry-run | grep -F "Dry run."
+          if /bin/bash install.sh --no-packages --packages-only; then exit 1; fi
+          /bin/bash install.sh --dry-run
+          test -z "$(ls -A "$HOME")"
+          printf '%s\n' 'original_rc=kept' > "$HOME/.bashrc"
+          printf '%s\n' 'login_rc=kept' '. "$HOME/.bashrc"' > "$HOME/.profile"
+          printf '%s\n' 'local_runs=$((${local_runs:-0}+1))' 'NIXBASH_NO_BANNER=1' > "$HOME/.bashrc_local"
+          /bin/bash install.sh --no-packages
+          test ! -e "$HOME/.bash_profile"
+          cmp .bashrc "$HOME/.config/nixbash/bashrc"
+          before=$(cksum "$HOME"/.*bash* "$HOME"/.profile* "$HOME/.config/nixbash/bashrc")
+          NIXBASH_SKIP_PACKAGES=1 /bin/bash install.sh
+          test "$before" = "$(cksum "$HOME"/.*bash* "$HOME"/.profile* "$HOME/.config/nixbash/bashrc")"
+          /bin/bash --noprofile --norc -ic '
+            source "$HOME/.profile"
+            nixbash || exit 1
+            [[ $original_rc == kept && $login_rc == kept && $local_runs == 1 ]] || exit 2
+            case "$(uname -s)" in
+              Darwin) [[ $NIXBASH_OS == macos ]] || exit 3 ;;
+              Linux)  [[ $NIXBASH_OS == ubuntu && $NIXBASH_PM == apt-get ]] || exit 4 ;;
+            esac
+            before=$PATH
+            prompt=$PROMPT_COMMAND
+            sb || exit 5
+            [[ $PATH == "$before" && $PROMPT_COMMAND == "$prompt" && $local_runs == 2 ]] || exit 6
+            mkcd "$HOME/with spaces" && [[ $PWD == "$HOME/with spaces" ]]
+          '
+          result=$(/bin/bash -c '. "$HOME/.bashrc"; test -z "${_NIXBASH_LOADED:-}"')
+          test -z "$result"
+      - name: Fail safely on broken profiles, links and truncated downloads
+        run: |
+          export HOME="$(mktemp -d "$RUNNER_TEMP/blocked.XXXXXXXX")"
+          printf 'if\n' > "$HOME/.bash_profile"
+          if /bin/bash install.sh --no-packages; then exit 1; fi
+          test ! -e "$HOME/.bashrc"
+          test ! -e "$HOME/.config"
+          export HOME="$(mktemp -d "$RUNNER_TEMP/links.XXXXXXXX")"
+          ln -s missing "$HOME/.bashrc"
+          if /bin/bash install.sh --no-packages; then exit 1; fi
+          test -L "$HOME/.bashrc"
+          export HOME="$(mktemp -d "$RUNNER_TEMP/invalid.XXXXXXXX")"
+          head -n 1 .bashrc > "$HOME/.bashrc"
+          work=$(mktemp -d "$RUNNER_TEMP/checkout.XXXXXXXX")
+          cp install.sh "$work/install.sh"
+          cp "$HOME/.bashrc" "$work/.bashrc"
+          if /bin/bash "$work/install.sh" --no-packages; then exit 1; fi
+          cmp "$work/.bashrc" "$HOME/.bashrc"
+          test ! -e "$HOME/.config/nixbash/bashrc"
+      - name: Install native packages on minimal Ubuntu
+        if: runner.os == 'Linux'
+        run: |
+          docker run --rm -i -v "$PWD:/repo:ro" ubuntu:24.04 bash -eu <<'CHECK'
+          bash /repo/install.sh --packages-only
+          test ! -e /root/.config/nixbash
+          for tool in git curl rg batcat ss rsync; do command -v "$tool"; done
+          useradd -m -s /bin/bash sample
+          runuser -u sample -- bash /repo/install.sh --no-packages
+          runuser -u sample -- env TERM=xterm-256color bash -lic '
+            [[ $NIXBASH_OS == ubuntu && $NIXBASH_PM == apt-get ]] || exit 1
+            declare -F fzf-file-widget && declare -F __zoxide_z && ll /repo
+          '
+          CHECK
+  omarchy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Preserve an initialized Omarchy shell
+        run: |
+          printf 'ID=omarchy\nID_LIKE=arch\n' > "$RUNNER_TEMP/os-release"
+          docker run --rm --network none -v "$PWD:/repo:ro" -v "$RUNNER_TEMP/os-release:/etc/os-release:ro" \
+            ubuntu:24.04 bash --noprofile --norc -ic '
+              alias ff="fzf --preview test"
+              alias h=herdr
+              PS1=original
+              PROMPT_COMMAND=original
+              HISTSIZE=32768
+              source /repo/.bashrc
+              [[ $NIXBASH_OS == omarchy && $PS1 == original && $HISTSIZE == 32768 ]] || exit 1
+              [[ $PROMPT_COMMAND == original && $(alias h) == *herdr* && $(alias ff) == *fzf* ]] || exit 2
+              declare -F mkcd && declare -F si
+            '
